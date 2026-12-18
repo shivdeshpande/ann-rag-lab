@@ -1,0 +1,10 @@
+{"question": "How does Rewind-HNSW protect stored vectors using homomorphic encryption?", "type": "unanswerable", "subtype": "false_premise", "gold_paper_ids": []}
+{"question": "How many GitHub stars does the KuroANN code repository have?", "type": "unanswerable", "subtype": "out_of_corpus", "gold_paper_ids": []}
+{"question": "Which conference gave the RaG-Tree paper a best paper award?", "type": "unanswerable", "subtype": "false_premise", "gold_paper_ids": []}
+{"question": "What top-1 accuracy does MERIT reach on the ImageNet image classification benchmark?", "type": "unanswerable", "subtype": "false_premise", "gold_paper_ids": []}
+{"question": "How much does it cost in US dollars per month to run SURF on a managed cloud service?", "type": "unanswerable", "subtype": "out_of_corpus", "gold_paper_ids": []}
+{"question": "What is the carbon footprint, in kg of CO2, of building the TIGER index?", "type": "unanswerable", "subtype": "out_of_corpus", "gold_paper_ids": []}
+{"question": "Which new features were introduced in Milvus 3.0?", "type": "unanswerable", "subtype": "out_of_corpus", "gold_paper_ids": []}
+{"question": "What open-source license is the FROG GPU range-filtering code released under?", "type": "unanswerable", "subtype": "out_of_corpus", "gold_paper_ids": []}
+{"question": "How does VADER deploy its filtered vector search as a Kubernetes operator?", "type": "unanswerable", "subtype": "false_premise", "gold_paper_ids": []}
+{"question": "What query latency does E8Q achieve on an Apple M-series laptop?", "type": "unanswerable", "subtype": "false_premise", "gold_paper_ids": []}

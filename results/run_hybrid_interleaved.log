@@ -1,0 +1,37 @@
+retrieval eval ...
+generation eval (hybrid|k=5|gen=qwen3:4b|judge=qwen3:8b|chunk=220) ...
+  [1/85] q001 74.1s correct
+  [2/85] q002 131.5s correct
+  [3/85] q003 50.4s correct
+  [4/85] q004 101.1s partial
+  [5/85] q005 49.0s correct
+  [6/85] q006 47.2s correct
+  [7/85] q007 45.9s correct
+  [8/85] q008 41.6s correct
+  [9/85] q009 55.6s partial
+  [10/85] q010 126.2s partial
+  [11/85] q011 105.3s correct
+  [12/85] q012 75.5s correct
+  [13/85] q013 52.8s partial
+  [14/85] q014 39.3s correct
+  [15/85] q015 61.0s correct
+  [16/85] q016 43.6s correct
+  [17/85] q017 71.4s correct
+  [18/85] q018 47.7s correct
+  [19/85] q019 51.5s correct
+  [20/85] q020 79.5s correct
+  [21/85] q021 51.1s correct
+  [22/85] q022 229.2s partial
+  [23/85] q023 65.3s correct
+  [24/85] q024 48.9s correct
+  [25/85] q025 44.3s correct
+  [26/85] q026 73.7s correct
+  [27/85] q027 155.2s correct
+  [28/85] q028 136.6s ABSTAIN
+  [29/85] q029 73.0s correct
+  [30/85] q030 57.3s correct
+  [31/85] q031 47.5s correct
+  [32/85] q032 124.4s correct
+  [33/85] q033 321.6s partial
+  [34/85] q034 130.2s partial
+  [35/85] q035 49.4s correct

@@ -1,0 +1,144 @@
+retrieval eval ...
+generation eval (hybrid|k=5|gen=qwen3:4b|judge=qwen3:8b|chunk=220) ...
+pass 1/2: answering 50 questions with qwen3:4b
+  [1/50] q036 42.1s
+  [2/50] q037 30.6s
+  [3/50] q038 49.1s
+  [4/50] q039 36.4s
+  [5/50] q040 34.5s
+  [6/50] q041 39.2s
+  [7/50] q042 83.1s
+  [8/50] q043 63.9s
+  [9/50] q044 42.4s
+  [10/50] q045 20.0s
+  [11/50] q046 45.9s
+  [12/50] q047 38.5s
+  [13/50] q048 94.1s
+  [14/50] q049 19.6s
+  [15/50] q050 34.9s
+  [16/50] q051 20.2s
+  [17/50] q052 30.6s
+  [18/50] q053 78.9s
+  [19/50] q054 228.4s
+  [20/50] q055 29.8s
+  [21/50] q056 218.5s
+  [22/50] q057 15.5s
+  [23/50] q058 258.6s
+  [24/50] q059 62.5s
+  [25/50] q060 72.9s
+  [26/50] q061 39.0s
+  [27/50] q062 63.3s
+  [28/50] q063 20.7s
+  [29/50] q064 398.9s
+  [30/50] q065 31.5s
+  [31/50] q066 33.0s
+  [32/50] q067 29.4s
+  [33/50] q068 37.7s
+  [34/50] q069 49.3s
+  [35/50] q070 35.1s
+  [36/50] q071 32.0s
+  [37/50] q072 27.2s
+  [38/50] q073 44.1s
+  [39/50] q074 39.7s
+  [40/50] q075 30.1s
+  [41/50] q076 17.6s
+  [42/50] q077 16.4s
+  [43/50] q078 19.5s
+  [44/50] q079 19.1s
+  [45/50] q080 21.6s
+  [46/50] q081 22.0s
+  [47/50] q082 20.6s
+  [48/50] q083 15.6s
+  [49/50] q084 20.1s
+  [50/50] q085 56.3s
+pass 2/2: judging 40 answers with qwen3:8b
+  [1/40] q036 24.5s partial
+  [2/40] q037 16.1s correct
+  [3/40] q038 15.1s correct
+  [4/40] q039 16.5s correct
+  [5/40] q040 17.8s correct
+  [6/40] q041 15.8s correct
+  [7/40] q042 19.7s partial
+  [8/40] q043 13.1s correct
+  [9/40] q044 14.3s correct
+  [10/40] q045 13.2s correct
+  [11/40] q046 21.3s correct
+  [12/40] q047 16.5s correct
+  [13/40] q048 1.5s ABSTAIN
+  [14/40] q049 18.4s correct
+  [15/40] q050 16.4s correct
+  [16/40] q051 17.7s correct
+  [17/40] q052 16.2s correct
+  [18/40] q053 13.3s correct
+  [19/40] q054 28.0s correct
+  [20/40] q055 15.8s correct
+  [21/40] q056 14.7s partial
+  [22/40] q057 13.4s correct
+  [23/40] q058 22.6s partial
+  [24/40] q059 17.1s correct
+  [25/40] q060 15.5s correct
+  [26/40] q061 13.9s correct
+  [27/40] q062 15.8s partial
+  [28/40] q063 14.4s correct
+  [29/40] q064 34.3s incorrect
+  [30/40] q065 15.1s correct
+  [31/40] q066 12.9s correct
+  [32/40] q067 22.2s correct
+  [33/40] q068 15.0s correct
+  [34/40] q069 1.3s ABSTAIN
+  [35/40] q070 23.3s correct
+  [36/40] q071 17.1s correct
+  [37/40] q072 16.1s correct
+  [38/40] q073 17.4s correct
+  [39/40] q074 15.5s correct
+  [40/40] q075 14.5s correct
+# Results
+
+Corpus: 1658 chunks from 25 arXiv ANN papers. Questions: 85 (75 answerable, 10 unanswerable).
+
+## Retrieval hit-rate (answerable questions)
+
+`paper@k`: a chunk from the gold paper is in the top-k. `chunk@k`: the chunk holding the gold evidence is in the top-k.
+
+| retriever   |   paper@1 |   paper@3 |   paper@5 |   paper@10 |   chunk@1 |   chunk@3 |   chunk@5 |   chunk@10 |   MRR@10 |
+|-------------|-----------|-----------|-----------|------------|-----------|-----------|-----------|------------|----------|
+| bm25        |      97.3 |      98.7 |       100 |        100 |      40   |      70.7 |      82.7 |       93.3 |    0.588 |
+| dense       |      97.3 |      98.7 |       100 |        100 |      22.7 |      48   |      61.3 |       74.7 |    0.385 |
+| hybrid      |     100   |     100   |       100 |        100 |      37.3 |      62.7 |      73.3 |       90.7 |    0.532 |
+
+### `hybrid` chunk@5 by question kind
+
+| kind                  |   n |   paper@5 |   chunk@5 |
+|-----------------------|-----|-----------|-----------|
+| factual, names system |  25 |       100 |      60   |
+| factual, unnamed      |  16 |       100 |      75   |
+| method, names system  |  25 |       100 |      80   |
+| method, unnamed       |   9 |       100 |      88.9 |
+
+## End-to-end answers (`hybrid|k=5|gen=qwen3:4b|judge=qwen3:8b|chunk=220`)
+
+| metric                                                            |     % |
+|-------------------------------------------------------------------|-------|
+| Faithfulness (mean share of supported claims, answered questions) |  96   |
+| Fully faithful answers (every claim supported)                    |  93.1 |
+| Correct (answerable)                                              |  78.7 |
+| Partially correct (answerable)                                    |  16   |
+| Incorrect (answerable)                                            |   5.3 |
+| False abstention (answerable, said "don't know")                  |   4   |
+| Correct abstention (unanswerable)                                 | 100   |
+| Answers citing a gold chunk (answerable, answered)                |  70.8 |
+| Median seconds to answer one question (qwen3:4b, local)           |  35   |
+
+## Failure buckets
+
+| bucket                                               |   count |
+|------------------------------------------------------|---------|
+| ok                                                   |      59 |
+| ok_abstained                                         |      10 |
+| retrieval_right_paper_wrong_chunk:faithful:partial   |       6 |
+| generation:faithful:partial                          |       3 |
+| retrieval_right_paper_wrong_chunk:abstained          |       3 |
+| retrieval_right_paper_wrong_chunk:unfaithful:partial |       2 |
+| generation:unfaithful:partial                        |       1 |
+| retrieval_right_paper_wrong_chunk:faithful:incorrect |       1 |
+

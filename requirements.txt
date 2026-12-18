@@ -1,0 +1,6 @@
+numpy
+pymupdf
+rank-bm25
+faiss-cpu
+requests
+tabulate

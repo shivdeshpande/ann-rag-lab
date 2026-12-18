@@ -1,0 +1,352 @@
+[
+  {
+    "id": "2611.36963v1",
+    "topic": "filtered",
+    "title": "SURF: Substring Filtered Approximate Nearest Neighbor Search",
+    "published": "2026-11-27",
+    "authors": [
+      "Jiadong Xie",
+      "Hao Jiang",
+      "Yingfan Liu",
+      "Jeffrey Xu Yu",
+      "Hui Li",
+      "Jiangtao Cui"
+    ],
+    "abstract": "Given a collection of objects ${O}$ with high-dimensional vectors and associated strings, such as product images and their textual descriptions, filtered approximate nearest neighbor (ANN) search retrieves vectors similar to a query vector $q$ while satisfying a user-specified predicate. We study substring filtered ANN search, where eligible objects are those whose string attributes contain a query string as a substring. Existing methods are sensitive to query selectivity: they either enumerate large qualifying sets or traverse many non-qualifying objects, incurring redundant distance computations. Although VectorMaton introduces a dedicated index for this problem, its fine-grained automaton states and heuristic index reuse strategy without global optimality guarantees lead to substantial indexing overhead. We propose SURF, an index featuring a provably minimal suffix automaton that confines graph traversal to objects satisfying the substring predicate. To further reduce its index cost, we develop ComSURF, which introduces path and ancestor compression and optimally combines them through a dynamic programming algorithm. We also extend our approach to support SQL LIKE predicate queries with two wildcards. We conduct extensive performance studies and confirm the accuracy and efficiency of our approach in comparison with the state-of-the-art approaches."
+  },
+  {
+    "id": "2611.32908v1",
+    "topic": "filtered",
+    "title": "KuroANN: Avoiding Unnecessary SSD Reads in High-Recall Filtered Vector Search",
+    "published": "2026-11-24",
+    "authors": [
+      "Soobin Cho",
+      "Nakyung Lee",
+      "Jiwoong Park",
+      "Gyuyeong Kim"
+    ],
+    "abstract": "We present KuroANN, a new on-SSD filtered vector search system for partition indexes. Existing solutions assign the same number of SSD reads to all queries within a given selectivity range, wasting I/O for many queries. KuroANN instead assigns each query's SSD reads based on the number of vectors that pass its filter, called its match count. This is based on our observation that the match count is known before the search and that the number of SSD reads a query requires depends on this match count. KuroANN measures offline how many partitions to probe and candidates to read for the target recall at each count. At runtime, a query looks up these numbers, filters only the probed partitions, and stops reading from the SSD when further reads are unlikely to help. This significantly avoids unnecessary SSD reads and filtering work, improving throughput and latency at high recall. Experimental results show that KuroANN outperforms PipeANN-Filter and Faiss by up to 34.5x and 9.10x, respectively."
+  },
+  {
+    "id": "2611.12539v1",
+    "topic": "filtered",
+    "title": "Dynamic Graph Indexing for Label-Filtered Approximate Nearest Neighbor Search",
+    "published": "2026-11-09",
+    "authors": [
+      "Mengxu Jiang",
+      "Zhi Yang",
+      "Fangyuan Zhang",
+      "Yin Yang",
+      "Sibo Wang"
+    ],
+    "abstract": "Approximate nearest neighbor search (ANNS) over high-dimensional vectors is a core primitive in modern retrieval systems. In practice, objects are often also associated with labels (e.g., attributes or keywords), and retrieval must combine vector similarity with explicit label-based filtering, giving rise to label-filtered ANNS. This task is challenging because label filtering and ANNS favor very different index structures, selective filters fragment the admissible search space, and updates complicate index maintenance. To address these challenges, we propose DYLAN, a dynamic composite index for label-filtered ANNS supporting containment, overlap, and their conjunctions and disjunctions. DYLAN organizes label sets by shared prefixes in a frequency-ordered trie and selectively shares HNSW-style graph indices across trie-induced subsets, so that each trie region has a constant-factor covering index while each object participates in only logarithmically many indices. To mitigate fragmentation, DYLAN performs a cross-region multi-graph search that exploits ancestor-level indices as bridges between otherwise isolated trie regions. To support insertions, it adopts a threshold-based maintenance scheme that rebuilds shared indices only when necessary, yielding low amortized update cost. Extensive experiments with real data show that DYLAN consistently improves query throughput at comparable recall, by up to two orders of magnitude on challenging label-rich datasets, while retaining competitive memory, construction, and update costs."
+  },
+  {
+    "id": "2610.34109v1",
+    "topic": "filtered",
+    "title": "Geo-Filtered Approximate Nearest-Neighbor Search on a Single Proximity Graph",
+    "published": "2026-10-25",
+    "authors": [
+      "Zhiqiu Zou",
+      "Rong-Hua Li",
+      "Qiangqiang Dai",
+      "Guoren Wang"
+    ],
+    "abstract": "Geo-filtered approximate nearest-neighbor (GFANN) search retrieves the objects inside a query-specified geographic disk whose feature vectors are closest to a query vector, a core operation in location-aware Web search. A disk filter on a standard proximity graph invalidates out-of-disk routing vertices; on selective disks, these removals break greedy paths and recall drops sharply. Existing methods scan all in-disk objects, over-fetch unfiltered candidates, or maintain separate sub-indexes across spatial partitions, trading latency for index overhead. We propose REACH, a single-graph index based on row-local active-order invariance: if every vertex stores its outgoing neighbors in a fixed-width row sorted by vector distance, any disk filter masks out-of-disk entries while surviving in-disk (active) neighbors remain vector-sorted. Offline, each vertex merges globally closest vector candidates with a nearest-first geographic stream into one row; online, beam search evaluates vector distances only for the first l active entries of each visited row. Because co-located objects share the same distance to every query center, every disk admits a coordinate group in full or not at all, decomposing active connectivity into intra-group and inter-coordinate conditions. Under a spatial marked-site model with repeated coordinates, we prove that polylogarithmic out-degree guarantees strong connectivity across all disks and constant-factor distance reduction per hop on compact disks, while a cut-rank threshold characterizes the minimum scan budget l. Across four datasets up to 10^7 objects, one REACH index per dataset outperforms SOTA methods, achieving 2.49x higher geometric-mean QPS than the strongest baseline at 0.95 Recall@10 on selective queries, while building 3.8x-11.9x faster and using 37%-45% less space than a SOTA spatial-graph index."
+  },
+  {
+    "id": "2610.11563v1",
+    "topic": "filtered",
+    "title": "Grant: A Framework for Approximate Nearest Neighbor Search with Multi-Attribute Range Filters",
+    "published": "2026-10-08",
+    "authors": [
+      "Daichi Amagata"
+    ],
+    "abstract": "Recently, academia and industry have considered the problem of approximate nearest neighbor search (ANNS) with filters. In this setting, each object consists of a high-dimensional vector and attribute values. Given a query vector, filters for attribute values, and $k$, this problem retrieves $k$ vectors approximately nearest to the query vector among a set of objects passing the filters. This paper considers range filters, i.e., users can specify a range constraint for each attribute. Most existing works do not consider this setting, and they assume (i) only a single attribute or (ii) matching filters that require the same attribute values or categories. Existing techniques for these assumptions are not available for our setting or are trivially not efficient. Although standard solutions, such as pre-filter and post-filter, can handle our problem, they are also inefficient. Some works tackle the same problem as ours, but their techniques necessitate historical query workloads, which significantly limit practical use cases. To remove these limitations, this work proposes Grant, a novel framework that solves this problem efficiently while accepting arbitrary range filters and ANNS data structures. Grant can guarantee a search time sub-linear to the number of objects, which is not held by existing techniques. We conduct extensive experiments, and their results demonstrate that Grant outperforms existing techniques."
+  },
+  {
+    "id": "2609.38053v2",
+    "topic": "filtered",
+    "title": "VADER: Filtered Vector Search with Declarative Recall",
+    "published": "2026-09-29",
+    "authors": [
+      "Manos Chatzakis",
+      "Duo Lu",
+      "Helena Caminal",
+      "Yannis Chronis",
+      "Fatma Özcan",
+      "Yannis Papakonstantinou",
+      "Timofey Asyrkin",
+      "Sebastian Infante Murguia",
+      "Itai Rosenblatt",
+      "Themis Palpanas"
+    ],
+    "abstract": "Approximate filtered vector search (FVS), a core operation in many data management tasks that combine structured data with vector embeddings, exhibits increased complexity due to the characteristics of filtering predicates. Each predicate is defined by selectivity (i.e., the fraction of vectors that satisfy the predicate) and correlation (i.e., the relationship between the filter and the vector space), which can significantly affect search difficulty even for the same query vector. This poses a key challenge for users aiming to integrate vector search with structured data, as efficient execution often requires extensive manual tuning of algorithm parameters. In this paper, we present VADER, the first approach that eliminates hyperparameter tuning by introducing declarative recall for approximate filtered vector search. With declarative recall, users specify a desired recall target, and VADER executes FVS queries to meet this target without requiring manual configuration. VADER achieves this by employing a filter-aware recall predictor that generalizes across varying selectivities and correlations without explicit tuning, and by performing early termination once the predicted recall reaches the user-defined target. Through extensive experimental evaluation, we show that VADER achieves near-optimal early termination, while providing significant speedups of up to 53% faster and improved result quality of 28% compared to the best-performing baseline."
+  },
+  {
+    "id": "2608.01255v1",
+    "topic": "filtered",
+    "title": "RaG-Tree: Combining R-Tree and HNSW for Multi-Attribute Range Filtered Approximate Nearest Neighbor Search",
+    "published": "2026-08-02",
+    "authors": [
+      "Jiawei Liu",
+      "Xiang Zhang",
+      "Chao Zhang",
+      "Ju Fan",
+      "Xiaoyong Du"
+    ],
+    "abstract": "Multi-attribute range-filtered approximate nearest neighbor search (MR-ANNS), which retrieves high-dimensional vectors satisfying multiple attribute constraints, is a fundamental operation in modern AI applications. Existing MR-ANNS indexes either exploit a single attribute for range localization or recursively partition objects along individual attributes, which may limit their ability to exploit attribute correlations for effective range pruning and attribute-vector correlations for efficient nearest-neighbor search. In this paper, we propose RaG-Tree, a unified index that couples an R-tree with partition-aware HNSW graphs for MR-ANNS. RaG-Tree leverages hierarchical R-tree partitions for effective range pruning and adapts the sparsity of each HNSW graph to the local vector distributions within its partition, enabling lightweight indexing and efficient query processing. To support efficient query processing and dynamic updates, we develop a cost-based adaptive search algorithm that minimizes unnecessary graph exploration, together with an efficient index maintenance mechanism for incrementally updating affected partition-aware HNSW graphs. Extensive experiments on three real-world datasets show that RaG-Tree achieves superior query performance over state-of-the-art baselines, while also providing lightweight indexing and fast incremental updates."
+  },
+  {
+    "id": "2611.29948v1",
+    "topic": "disk",
+    "title": "Look Before You Leap: Re-Architecting Disk-Resident Vector Search with TriVS",
+    "published": "2026-11-23",
+    "authors": [
+      "Yizou Chen",
+      "Baotong Lu",
+      "Peiqi Yin",
+      "Zhisheng Hu",
+      "Qi Chen",
+      "Ming-Chang Yang"
+    ],
+    "abstract": "Disk-resident approximate nearest-neighbor search (ANNS) scales vector search beyond DRAM, yet state-of-the-art systems remain I/O-bound, even with fast SSDs and sophisticated I/O execution. To understand this bottleneck, we conduct an I/O-centric analysis that breaks each query down into an approach phase that locates a query-near region and a converge phase that resolves the final top-k. This analysis reveals complementary I/O tradeoffs: cluster-based search circumvents approach-phase I/O through in-memory routing but reads coarse-grained, full clusters during convergence, whereas graph-based search employs fine-grained, vector-level I/O throughout, enabling efficient convergence at the cost of inevitable I/O during the approach phase. To combine the complementary I/O benefits of the two granularities, we present TriVS, a new paradigm that re-architects disk-resident vector search as a trilogy: approach coarsely, distill progressively, and converge exactly. Its key innovations come in two parts. First, it decouples the approach and converge phases from a single search granularity, employing cluster-based search to avoid approach-phase I/O and leveraging vector-level I/O for efficient convergence. Second, to bridge the two granularities, it introduces a new in-memory distill phase between the original two, progressively reducing routed clusters to a vector-level shortlist using compact quantized vectors before disk access. Moreover, coarser clustering shrinks the centroid-routing index, allowing TriVS to reallocate existing memory to distillation rather than expand its memory budget. Our evaluation on five datasets spanning diverse vector types and scales shows that, at Recall@10=0.9, TriVS achieves on average 3.42X PipeANN's throughput, 51.2% lower latency, and 63.7% less disk I/O, while using less memory and storage than PipeANN."
+  },
+  {
+    "id": "2611.26609v1",
+    "topic": "disk",
+    "title": "Variants of Beam Search for DiskANN",
+    "published": "2026-11-19",
+    "authors": [
+      "Viraj Agrawal",
+      "Kirankumar Shiragur"
+    ],
+    "abstract": "Graph-based data structures such as DiskANN, HNSW, and NSG constitute the state of the art for large-scale approximate nearest-neighbor (ANN) search. Indyk and Xu introduced the notion of $α$-reachable graphs, which include graphs built by DiskANN's slow-preprocessing construction, and proved that greedy search achieves an approximation factor of $\\tfrac{α+1}{α-1}$. Independently, Al-Jazzazi et al. proposed adaptive beam search (ABS) with a relaxation parameter $γ> 0$, showing a $\\tfrac{2}γ$ approximation on navigable graphs ($α\\approx 1$), where greedy search admits no guarantees. In this work, we unify and generalize these results by proving that ABS with parameter $γ$ on $α$-reachable graphs achieves an approximation of $\\tfrac{α+1}{α(γ+1)-1}$ for any metric. Moreover, on sorted $α$-reachable graphs (introduced by Gollapudi et al.) under the $\\ell_2$ metric, we obtain the tighter bound $\\max\\bigl(\\tfracα{α(γ+1)-1}, \\tfrac{α^{2}+1}{α^{2}(γ+1)-1}\\bigr)$. Beyond these theoretical results, we design a beam predictor using features inspired by fine-grained analysis of ABS, trained via a constrained objective that minimizes mean distance computations subject to a target recall. On three 100-million-point benchmarks, using graphs built by DiskANN's practical construction, beam predictor lowers mean query latency on SSD-resident indices at matched recall by up to $29.6\\%$ relative to classical beam search (CBS). Relative to ABS, it is faster in $11$ of $15$ settings, by up to $6.5\\%$, and at most $1.4\\%$ slower in the other $4$; at $95\\%$ recall, its advantage over ABS grows from $0.8$--$4.2\\%$ for $100$ neighbors to $4.6$--$5.6\\%$ for $500$ neighbors. In memory, it needs $1.3$--$23.7\\%$ fewer distance computations than CBS and $0.0$--$3.9\\%$ fewer than ABS."
+  },
+  {
+    "id": "2610.21676v1",
+    "topic": "disk",
+    "title": "ConStore: Search-Overlapped Prefetch and Co-Retrieval-Aware Content Storage for Disk-Based ANNS",
+    "published": "2026-10-15",
+    "authors": [
+      "Zhutao Zhuang",
+      "Nong Xiao",
+      "Zhiguang Chen",
+      "Yue Yu"
+    ],
+    "abstract": "Disk-based approximate nearest-neighbor search (ANNS) supports retrieval-augmented generation (RAG), search, recommendation, and advertising over corpora that exceed memory capacity. Existing ANNS research often focuses on vector search at small top-K, whereas industrial-scale applications require larger retrieval sets. Fetching the corresponding content from storage remains comparatively underexplored. Our profiling across million- to billion-vector corpora shows that, at large K, content fetch latency can match or exceed vector-search latency and cannot be ignored in end-to-end retrieval. We present ConStore, a content storage engine combining two complementary techniques to reduce end-to-end retrieval latency. Speculative Inline Content Prefetch (SICP) commonly abstracts graph-based and cluster-based ANNS as progressive SSD I/O that refines an in-flight candidate queue. It prefetches content for stable leading candidates under a bounded I/O budget, overlapping content reads with search without changing the final top-K results. Co-Retrieval-Pattern-Aware Grouping (RPAG) uses query logs to place frequently co-retrieved documents in contiguous segments. Workload-Adaptive Segment Reorganization (WASR) adapts this layout to workload shifts by selectively regrouping segments under a bounded rewrite budget. Group Content Fetch (GCF) exploits this layout to coalesce per-document random reads into batched, page-aware I/O requests. SICP works independently of the content layout, while RPAG and GCF reduce fetch cost even without prefetching. Across three multi-hop QA workloads with K from 10 to 1600, ConStore reduces end-to-end retrieval latency over the best per-document-read baseline by up to 48% on DiskANN and 25% on SPANN. Separate experiments on 100M- and billion-vector indexes demonstrate SICP's applicability at larger scales."
+  },
+  {
+    "id": "2610.02652v1",
+    "topic": "disk",
+    "title": "RaBitQ-SSD: Split Codes and Pipelined I/O for SSD-Resident Vector Search",
+    "published": "2026-10-02",
+    "authors": [
+      "Yuexuan Xu",
+      "Jianyang Gao",
+      "Michael Norris",
+      "Alibek Zhakubayev",
+      "Pankaj Singh",
+      "Junjie Qi",
+      "Matthijs Douze",
+      "Cheng Long"
+    ],
+    "abstract": "SSD-resident approximate nearest-neighbor search is essential when vector collections exceed DRAM capacity. The challenge is to reduce SSD reads and hide I/O latency through concurrent reads and overlap with computation. However, for graph-based search, progressive candidate discovery limits advance I/O planning while IVF search reads inverted lists in full, incurring unnecessary SSD reads. In this paper, we present RaBitQ-SSD, an extension of IVF-RaBitQ for SSD-resident vector search. Specifically, we propose Split-RaBitQ, which retains a configurable prefix of each binary code in DRAM, allowing in-memory code storage below one bit per dimension. Using this partial representation, it provides an unbiased distance estimator with a probabilistic error bound. Once the in-memory coarse quantizer identifies candidate lists, this bound supports pruning individual candidates within them, enabling finer-grained SSD access. We also design an asynchronous search pipeline that coordinates candidate pruning with SSD read scheduling to reduce unnecessary reads while overlapping I/O with computation. On datasets ranging from $5$ million to $1$ billion vectors, RaBitQ-SSD delivers up to $1.74\\times$ the throughput of graph-based baselines at $90\\%$ recall, while reducing SSD page reads by up to $3.8\\times$. Its on-SSD indexes are up to $7.0\\times$ smaller and $10.0\\times$ faster to build than DiskANN. We also build and search an index of $10$ billion vectors on a single machine with one SSD, achieving over $3{,}000$ queries per second at $90\\%$ recall."
+  },
+  {
+    "id": "2612.06162v2",
+    "topic": "quantization",
+    "title": "E8Q: Near-Optimal Low-Bit Vector Quantization Leveraging E8 Lattice Geometry for Fast Vector Search",
+    "published": "2026-12-03",
+    "authors": [
+      "Shuhang Lu",
+      "Yitong Song",
+      "Pengcheng Zhang",
+      "Minghui Jiang",
+      "Jianliang Xu",
+      "Xuanhe Zhou",
+      "Fan Wu"
+    ],
+    "abstract": "Vector quantization is widely used in vector search systems to reduce storage and computation costs by encoding high-dimensional vectors into compact representations. However, existing quantizers fail to simultaneously provide (1) training-free joint multi-dimensional codebooks, (2) high quantization similarity with strong optimality guarantees, (3) unbiased and FastScan-friendly distance estimation with tight error bounds, and (4) native sub-bit compression. In particular, they are mainly designed for high-accuracy vector quantization using multiple bits per dimension (bpd) and generally cannot operate below 1 bpd. To address these limitations, we propose E8Q, a low-bit directional quantizer based on the roots of the E8 lattice that addresses all four aspects. For codebook design, it uses a geometrically well-distributed E8 root codebook to quantize each 8D subvector, enabling high-quality 1-bit quantization without training. For theoretical guarantees, we prove that its expected quantization similarity reaches 0.825, the highest known for 1-bit quantizers and at least 95.26% of the global optimum. For search performance, E8Q provides unbiased distance estimates with a provably tight error bound. We further develop E8Q-FS, a FastScan-friendly variant enabling parallel lookups on SIMD-register-resident tables. For compression, E8Q uses block-wise codeword selection to natively support bit rates as low as 0.5 bpd while limiting quantization-quality loss. Experiments show that E8Q can improve query throughput by up to 77.8% over the strongest baselines at 99.07% recall. At 0.5 bpd, E8Q improves the achievable recall by up to 10.83%."
+  },
+  {
+    "id": "2608.30384v1",
+    "topic": "quantization",
+    "title": "RSLM: Training-Free Vector Quantization for Approximate Nearest Neighbor Search",
+    "published": "2026-08-31",
+    "authors": [
+      "Rastislav Lenhardt",
+      "Teodora Dobos",
+      "Thomas Vecchiato",
+      "Jiri Isa",
+      "Igor Ginzburg"
+    ],
+    "abstract": "By introducing RSLM (Rotated Scaled Lloyd-Max), a family of training-free vector quantization codecs compressing embeddings to 1--4 bits per dimension, we reduce memory cost and memory bandwidth of a typical large-scale Approximate Nearest Neighbor (ANN) search system, while reducing its complexity and keeping or improving recall across multiple benchmark datasets. State-of-the-art systems filter candidates using coarse partitions, approximately score them to narrow the set, and then rescore the best with higher precision representations (often >=8 bits per dimension). Our relativized codecs can bring this down to 2--4 bits per dimension. We use the properties of the ANN system to encode residual vectors instead of full vectors, both for the approximate scoring phase and the rescoring phase. Since Maximum Inner Product Search (MIPS) is very sensitive to vector norms, we correct the $L_2$ norms of quantized vectors. Our major innovation is that we correct the $L_2$ norm of the final reconstructed vector rather than just the residual. Our rescaling replaces more complicated schemes, such as Anisotropic loss. The residualization scheme gives us a more favorable quality vs size trade-off than generic quantization methods. Our high-performance implementation leverages a block-wise cascaded Fast Walsh-Hadamard Transform (FWHT) with linear-like complexity, AVX SIMD-optimized codebooks, and a steganographic encoding of scaling factors for perfect cache-line alignment."
+  },
+  {
+    "id": "2612.17664v1",
+    "topic": "quantization",
+    "title": "Configuring Project-then-Quantize Embedding Compression: An Exact Distortion-Rate Law and Recall Prediction",
+    "published": "2026-12-10",
+    "authors": [
+      "Mariano Tepper",
+      "Tommaso Teofili",
+      "Thomas Veasey"
+    ],
+    "abstract": "Embeddings for vector search are often compressed by projecting them onto a principal subspace, rotating, and quantizing each coordinate with a few bits. In deployments, the number of dimensions, the bits per dimension, the subspace, and the number of candidates to rerank are set by rules of thumb; in published evaluations, by sweeping configurations and measuring recall on each, which requires encoding the database once per configuration. We show that, averaged over a random rotation, the reconstruction error of every such encoder is exactly $2(1 - \\barρ) + \\barρ\\,c$ for any data, where $\\barρ$ is the average norm of the projected data and $c$ depends only on the codebook through its dimension and bitrate. For a principal subspace, the spectrum gives $\\barρ$ up to a small remainder, so one eigendecomposition predicts the distortion of every configuration, with a median error of $0.3\\%$ on sixteen embedding datasets and no fitted parameter, and orders the configurations by recall. For every bitrate and codebook, PCA minimizes the distortion among all subspaces up to a gap that is computable before quantizing ($0.3\\%$ of the distortion in the median configuration). Finally, we step from distortion to retrieval: from the exact distribution of each candidate's score error, we derive a training-free recall estimator. Its estimates are within $0.6$ percentage points of the measured recall on average, in configurations with a recall of at least $80\\%$. This accuracy makes it possible to find the smallest configuration, in code bits, that reaches a target recall from a small sample of queries and without quantizing the database."
+  },
+  {
+    "id": "2612.03064v1",
+    "topic": "graph",
+    "title": "Rewind-HNSW: Memory-Efficient Rewindable HNSW",
+    "published": "2026-12-02",
+    "authors": [
+      "Victor Harry Shea",
+      "Qi Chen",
+      "Baotong Lu",
+      "Qianxi Zhang",
+      "Tianzheng Wang",
+      "Kaisong Huang"
+    ],
+    "abstract": "Hierarchical navigable small world (HNSW) indexes are widely used for in-memory approximate nearest neighbor search. Increasingly, many applications also require support for querying earlier states of an evolving vector collection, such as agent memory services whose revisions need to be inspected or rolled back. However, providing such versioning support in HNSW is non-trivial: search follows graph topology which is rewired by vector inserts and replacements, so searching for an earlier version requires that version's topology, not only visible vectors. Existing approaches often keep a full index per version or per update, which bloat memory usage and add non-trivial performance overhead. We present Rewind-HNSW, a memory-efficient, multi-version HNSW index that retains high query performance. The key idea is to version the graph at the granularity of individual adjacency lists. Rewind-HNSW stores each vector and its latest adjacency list only once, and rolls back to older versions on demand using reverse deltas that store older adjacency lists as differences from newer ones. Each historical query traverses exactly the graph of its target version. Rewind-HNSW uses on average 86.9% less memory than prior approaches on various datasets, while retaining high performance for querying the latest index version."
+  },
+  {
+    "id": "2611.16060v1",
+    "topic": "graph",
+    "title": "REWEAVE: Online Learning for Workload-Adaptive HNSW Indexes",
+    "published": "2026-11-11",
+    "authors": [
+      "Minghao Li",
+      "Nick Koudas",
+      "Raghav Mittal"
+    ],
+    "abstract": "Vector databases rely on Hierarchical Navigable Small World (HNSW) indexes for similarity search, but a graph built from data alone can be poorly matched to a skewed or changing query workload. We present REWEAVE (Reward-Guided Rewiring of Vector Graphs), an online index-maintenance method that learns edge utility from query feedback and periodically rewires the bottom layer within the original per-node degree cap. The method supports sparse exact-neighbor feedback combined with self-labels, and standard HNSW serving without learning overhead once adaptation is disabled. Under explicit assumptions we prove value-estimation and graph-stabilization guarantees. Under stationary skew, REWEAVE improves held-out recall by up to 23.3 percentage points over HNSW. In comparisons with query-aware baselines on up to 100M vectors, it achieves up to 3.3x NGFix's query throughput at recall@100 of 0.80. On Amazon-ESCI with query drift, it increases stream recall@100 from 0.745 to 0.979 with 34% fewer search distance computations than frozen HNSW. These results illustrate the potential to improve retrieval quality and reduce search effort within an existing graph-degree budget, while incurring additional work during adaptation."
+  },
+  {
+    "id": "2607.29173v3",
+    "topic": "graph",
+    "title": "MERIT: Efficient In-Place Deletion for Dynamic Graph-Based Approximate Nearest Neighbor Indexes",
+    "published": "2026-07-31",
+    "authors": [
+      "Zekai Wu",
+      "Jiabao Jin",
+      "Peng Cheng",
+      "Wangze Ni",
+      "Haoyang Li",
+      "Lei Chen",
+      "Junjie Yao",
+      "Jingkuan Song",
+      "Heng Tao Shen"
+    ],
+    "abstract": "Graph-based indexes have become the dominant approach to approximate nearest neighbor search (ANNS) over high-dimensional data and play a crucial role in real-world applications such as retrieval-augmented generation, recommendation systems, and vector databases. Despite extensive progress in static graph construction and search, efficient in-place deletion remains challenging because obsolete vectors must be removed without allowing stale incoming edges to consume search capacity or expensive graph-wide maintenance to interrupt online services, e.g., retrieval-augmented generation (RAG) and recommendation platforms. To address this problem, we propose MERIT (MST-based Efficient Repair with In-place updaTes), an in-place update framework with three core techniques: (1) bounded search-based recovery that combines a deleted vertex's outgoing neighbors with its readily searchable in-neighbors, (2) $k_r$-Minimum Spanning Tree (MST) local repair that promotes local connectivity while retaining multiple routing choices for graph search, and (3) versioned-edge invalidation that immediately filters all stale incoming edges to the deleted vertex and progressively removes them as adjacency lists are rewritten. Its integration with the hierarchical HNSW index and the single-layer Vamana index demonstrates applicability across distinct graph structures. Extensive experiments on multiple real-world datasets show that MERIT processes deletion at nearly the cost of inserting one vector, achieves up to $3.02\\times$--$18.87\\times$ faster deletion than state-of-the-art (SOTA) methods, and keeps search recall stable or even improves it as deletions accumulate."
+  },
+  {
+    "id": "2610.38133v1",
+    "topic": "graph",
+    "title": "On Worst-Case Guarantees for Graph-Based Nearest-Neighbor Search",
+    "published": "2026-10-28",
+    "authors": [
+      "Majid Daliri",
+      "Mohammadreza Daneshvaramoli",
+      "Purna Dutta",
+      "Edo Liberty",
+      "Cameron Musco",
+      "Christopher Musco",
+      "Torsten Suel"
+    ],
+    "abstract": "Graph-based nearest neighbor search algorithms like HNSW, DiskANN, NSG, and others have surged in popularity in recent years due to their excellent empirical performance in comparison to space-partitioning methods like IVF data structures and Locality Sensitive Hashing (LSH). However, in contrast to LSH and related methods, obtaining strong worst-case theoretical guarantees for graph-based search has proven challenging. In this paper, we prove a strong lower bound that helps explain the lack of progress towards such guarantees. We show that no standard graph-based method (any that runs a variant of greedy search on a flat or hierarchical graph) can achieve sublinear query time for approximate nearest neighbor search in Euclidean space, even for an arbitrarily large approximation factor. On the other hand, we prove that sublinear query time is possible if we allow for Steiner points in the search graph. We obtain bounds comparable to LSH, showing e.g., that graph-based search with Steiner points can solve $c$-approximate nearest neighbor search in Euclidean space with query time $\\tilde{O}(n^{1/(c-1)})$. We complement this result with initial experiments exploring how Steiner points can be incorporated into practical graph-based methods."
+  },
+  {
+    "id": "2609.02143v1",
+    "topic": "graph",
+    "title": "A Power Law in Logarithm's Clothing: On the Scalability of Graph-Based Vector Search",
+    "published": "2026-09-02",
+    "authors": [
+      "Sajad Faghfoor Maghrebi",
+      "Navid Eslami",
+      "Niv Dayan"
+    ],
+    "abstract": "Most vector databases rely on graph-based indexes, notably HNSW and Vamana, for approximate nearest neighbor search. With embedding models widely adopted, the datasets these databases store grow rapidly. At a fixed accuracy, how does search cost scale with dataset size? The prevailing answer is poly-logarithmic growth. Yet the claim is proven only under special conditions and asserted without proof for the indexes used in practice. It is also largely untested: standard benchmarks measure cost at one dataset size, not across sizes. We put the claim to the test. The answer depends on the scale itself. While the dataset size $N$ is small relative to the data's intrinsic dimensionality, search cost grows as $N^c$ for a constant $0<c<1$. We call this scaling the Sublinear Power Law. Once $N$ is large enough, growth slows to subpolynomial, consistent with the poly-logarithmic claim. The Sublinear Power Law appears on every dataset, mostly up to its full size, at every recall target, query hardness level, and index configuration we test. The transition to subpolynomial growth appears on the two datasets that grow large enough relative to their intrinsic dimensionality. One mechanism underlies both behaviors: a dataset's intrinsic dimensionality grows with its size until the data resolves its underlying distribution. Higher intrinsic dimensionality packs more vectors into the query neighborhood the search must examine. We present a unifying theory of beam-search cost that explains our observations. For exact and bounded-degree constructions, we prove the Sublinear Power Law and the eventual transition to poly-logarithmic scaling, and derive the scale at which it occurs. We also develop models that predict the power-law exponents for any recall target and index configuration. These models give a principled way to navigate trade-offs among search cost, insertion cost, and recall as data grows."
+  },
+  {
+    "id": "2609.36359v1",
+    "topic": "graph",
+    "title": "Better Nearest Neighbor Graph Indices via (Efficient) LLM-Guided Pruning",
+    "published": "2026-09-28",
+    "authors": [
+      "Fangzhou Wu",
+      "Haike Xu",
+      "Sandeep Silwal"
+    ],
+    "abstract": "Graph-based approximate nearest neighbor search (ANNS) is widely used for large-scale semantic search. Its indices are constructed primarily based on geometric relationships among embeddings of an input dataset (e.g., documents or images), rather than explicitly optimizing for semantic relevance. However, when using these indices for downstream query retrieval, performance is evaluated based on the semantic relevance of the retrieved results to the query. This creates a fundamental \"geometry-semantic\" mismatch between how the indices are constructed and how their retrieval results are evaluated. While existing LLM-based reranking methods can partially mitigate this mismatch at query time, they leave this underlying structural problem in the graph unresolved. We therefore propose LLM-Guided Graph Pruning (LGP), a general framework that addresses this mismatch directly by leveraging LLM reasoning to refine an existing ANN graph index itself. LGP identifies structurally \"low-value\" neighbors of nodes and replaces them with LLM-selected alternatives that provide useful semantic information while retaining desired geometric structures of the original graph, including sparsity and efficient navigability. Experiments on representative semantic retrieval benchmarks show that LGP consistently improves end-to-end retrieval performance over both vanilla greedy graph search and LLM-based reranking across widely used graph-based ANN indices such as DiskANN and HNSW."
+  },
+  {
+    "id": "2610.37176v2",
+    "topic": "graph",
+    "title": "Lossless Compression of Proximity Graph Indexes for Efficient Approximate Nearest Neighbors Search",
+    "published": "2026-10-27",
+    "authors": [
+      "Francesco Benocci",
+      "Leonard Dahlmann",
+      "Francesco Gargiulo",
+      "Tobias Heuer",
+      "Silvio Martinico",
+      "Franco Maria Nardini",
+      "Cosimo Rulli",
+      "Rossano Venturini"
+    ],
+    "abstract": "Graph-based Approximate Nearest Neighbor (ANN) indexes, such as HNSW, are the backbone of modern vector search. However, their massive memory footprint creates a severe infrastructure bottleneck. While vector quantization is widely adopted to reduce the memory required to store data vectors, the graph's edge structure increasingly dominates total memory usage. Compressing these adjacency lists for online search presents a critical system challenge: because decompression occurs during query processing, i.e., while navigating the graph, memory savings cannot come at the expense of query latency. In this paper, we present a compression technique explicitly tailored for live HNSW routing. By applying offline graph permutations to artificially induce structural locality, we enable the use of SIMD-accelerated integer compressors, such as Stream VByte, for rapid on-the-fly decompression. Evaluated across diverse real-world workloads, we significantly outperform the current state of the art in both compression ratio and query latency. Our experimental results show that we achieve compression ratios up to 52.7% with negligible penalties in latency compared to the uncompressed baseline. Furthermore, our technique has been effectively deployed in production at eBay, achieving up to 44.3% reduction in edge storage with no degradation in query latency."
+  },
+  {
+    "id": "2612.08964v1",
+    "topic": "graph",
+    "title": "TIGER: Traversal-Informed Graph Enhancement with Query-Adaptive Search for OOD Vector Queries",
+    "published": "2026-12-05",
+    "authors": [
+      "Junyao Wang",
+      "Xirui Liu",
+      "Chen Feng",
+      "Panagiotis Karras",
+      "Jieming Shi"
+    ],
+    "abstract": "Graph-based approximate nearest-neighbor search (ANNS) suffers substantial performance degradation when query vectors are out-of-distribution (OOD) - from a distribution different from that of the base vectors - as commonly occurs in cross-modal retrieval. Existing methods use historical queries to enhance graph indexes but rely primarily on structural criteria, overlooking actual graph traversal behavior and opportunities to optimize online search. We propose TIGER, a traversal-informed approach that exploits historical queries for both graph indexing and online search. We observe that, even for OOD queries, some nearest neighbors are readily reachable, while finding others accounts for much of the search cost. Thus, we develop a traversal-guided connectivity enhancement technique that identifies and bridges easily reachable and difficult-to-reach nearest neighbors by replaying the search processes. We further develop a utility-based edge selection technique that retains high-utility edges based on their observed contribution to search. For online search, we introduce query-adaptive search-state initialization using the nearest neighbors of similar historical queries, together with a distance cutoff and a progress-based stopping rule to reduce unnecessary graph exploration. Extensive experiments on large-scale real-world datasets demonstrate that TIGER significantly improves the efficiency and accuracy. At Recall@100 of 0.95, TIGER achieves up to 2.3$\\times$ the query throughput of state-of-the-art OOD methods and 5.7$\\times$ that of HNSW, while maintaining comparable index size and comparable or lower indexing time."
+  },
+  {
+    "id": "2612.03007v2",
+    "topic": "gpu",
+    "title": "Ultra-fast GPU Graph ANNS via Accuracy-Efficiency Co-design",
+    "published": "2026-12-02",
+    "authors": [
+      "ZeAi Sun",
+      "Xuhao Chen"
+    ],
+    "abstract": "GPUs have been used to accelerate approximate nearest neighbor search (ANNS). While recent quantized graph ANNS has made significant progress on CPU, we find that directly porting CPU-side methods to GPU is ineffective. This is because using quantized distances to rank the beam perturbs traversal paths, increases search hops, and can offset the savings from cheaper distance computation. We present fastGANN, an accuracy- and hardware-aware GPU graph-ANNS method, to adaptively find the best accuracy-work balance and enhance GPU hardware utilization. fastGANN adopts a hybrid-precision search strategy. It preserves exact distances for precision-critical decisions, including beam ranking and expander selection, while using quantized estimates only for error-tolerant neighbor pruning. This reduces exact vector accesses without degrading convergence speed. However, pruning alone does not fully unlock the GPU; it leaves bandwidth underutilized. We thus introduce hardware-aware speculative expansion to explore multiple beam nodes per iteration, so that the work/bandwidth saved by pruning is converted into more parallelism. We also introduce a bounded phase-adaptive controller that adjusts pruning online from search progress and derives the speculation degree analytically from GPU bandwidth and occupancy, avoiding manual tuning. On an L40S GPU, across six datasets, fastGANN improves QPS at 95% recall@100 on average (geomean) by 6.5x over CAGRA, 5.2x over PathWeaver, and 4.6x over Jasper. We consistently observe significant speedups across various GPU models, graph types/degrees, recall targets, and quantizers. fastGANN scales to multi-GPU and outperforms cuVS by 3.4x on four H200 GPUs at billion scale."
+  },
+  {
+    "id": "2608.16491v2",
+    "topic": "gpu",
+    "title": "FROG: Efficient Range-Filtering Approximate Nearest Neighbor Search on GPUs",
+    "published": "2026-08-17",
+    "authors": [
+      "Xiaokun Cui",
+      "Pengbo Liu",
+      "Jiadong Xie",
+      "Yingfan Liu",
+      "Hui Li",
+      "Jeffrey Xu Yu",
+      "Jiangtao Cui"
+    ],
+    "abstract": "Range-filtering approximate nearest neighbor search (RFANNS) returns the k approximate nearest neighbors of a query vector among the objects whose numerical attribute falls in a query range, and is a core operation of modern vector databases. Existing solutions exhibit limited performance in high-throughput scenarios. CPU indexes scale poorly with the number of cores, generic GPU filtering is highly selectivity-dependent, and GPU indexes built from locally optimized subgraphs incur long search paths and redundant distance computations. A direct GPU port of a CPU segment-tree index reuses generic GPU ANNS primitives, but its filtering-related components still follow a CPU-oriented design that exposes insufficient GPU parallelism. We present FROG, a GPU index that aims to approximate a proximity graph constructed directly over query-specific valid objects. FROG selects range-diverse expansion-neighbor candidates with a fusion distance, identifies the expansion neighbors online through query-level hotspot localization and GPU-friendly implementation, and builds its index on the GPU in a bottom-up manner with temporary vector-distance proximity graphs as navigable proxies. Experiments on five datasets show that FROG improves mixed-selectivity query throughput at Recall@10 = 0.9 by 1.8-9.3x over a GPU port of iRangeGraph, by 4.9-8.3x over the strongest existing GPU index, and by 15.8-55.8x over 44-core CPU indexes, while building its index 2.4-14.8x faster than the GPU indexes."
+  },
+  {
+    "id": "2611.07579v2",
+    "topic": "guarantees",
+    "title": "Per-Query Recall Guarantees for Approximate Nearest Neighbor Search in Dynamic Vector Databases",
+    "published": "2026-11-05",
+    "authors": [
+      "Woong-Kee Loh",
+      "Suan Lee"
+    ],
+    "abstract": "Vector search now runs as an operator inside database systems, where a missed neighbor makes a query answer wrong, yet approximate nearest neighbor (ANN) indexes are tuned only for a target average recall. Tuned to an average recall of 0.99, indexes left 5-19% of in-distribution queries and, without a query log, up to 99.6% of out-of-distribution queries below it (more under updates) and changed a top-5-tag aggregate over the results for up to 27% of queries. In the spirit of approximate query processing, we present PQR-Search, a $k$-ANN operator that guarantees $\\Pr[\\mathrm{Recall}(q) < τ] \\le δ$ for every query and, for $τ< 1$, $\\mathbb E[\\mathrm{Recall}(q)] \\ge τ$. The probability is over a random rotation inside the index alone, so no distributional assumption is needed, only that queries and updates do not depend on it, and the guarantee holds after insertions and deletions without retuning. PQR-Search prunes 1-bit codes of rotated IVF residuals with exact error quantiles and predicts its cost without data-fitted constants. On 20 datasets of up to 100M vectors, failure rates stayed at most $δ$ in every audit, including the NeurIPS'23 streaming runbook, and the aggregate changed in at most 0.04% of trials. The guarantee costs 2.5$\\times$ the single-query latency of HNSW tuned as above and 1.3$\\times$ lower batch throughput (geometric means). PQR-Search was 26$\\times$ faster than FAISS exhaustive search in batch, faster than IVF with $n_{\\rm probe}$ chosen afterwards to meet the target on every test query, and 27-76$\\times$ faster than PUFFINN, which also guarantees per-query recall."
+  }
+]
